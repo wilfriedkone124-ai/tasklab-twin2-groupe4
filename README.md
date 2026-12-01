@@ -45,6 +45,21 @@ Commande pour lancer les tests : `python manage.py test`
 * **`.venv/` non versionné :** Reproductibilité et poids — contient des milliers de fichiers liés au système d'exploitation et se recrée facilement via `pip install -r requirements.txt`.
 * **`db.sqlite3` non versionné :** Données locales — fichier binaire modifié à chaque utilisation (source de conflits impossibles à résoudre) qui se recrée via `python manage.py migrate`.
 
+
+.gitignore : Liste des fichiers que Git doit ignorer. Oui
+requirements.txt: Liste des dépendances Python et leurs versions : permet de recréer
+l’environnement à l’identique.
+Oui
+.env.example: Modèle de configuration avec des valeurs factices (jamais de vrais secrets). Oui
+.env :Configuration réelle de la machine : clé secrète, mode debug, mots de
+passe.
+Non
+README.md :Page d’accueil du dépôt : présentation, installation, utilisation. Oui
+migrations/ :Historique des changements du schéma de base de données ; sans elles, la
+base ne se reconstruit pas.
+Oui
+.venv/ :Environnement virtuel local. Non
+db.sqlite3 : Base de données locale de développement. No
 ## Suivi de projet
 
 Tableau Trello : *(à compléter avec le lien du groupe)*
