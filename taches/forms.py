@@ -11,3 +11,8 @@ class TacheForm(forms.ModelForm):
         if not 1 <= priorite <= 3:
             raise forms.ValidationError("La priorité doit être entre 1 et 3.")
         return priorite
+    def clean_titre(self):
+       titre = self.cleaned_data["titre"].strip()
+       if len(titre) < 3:
+        raise forms.ValidationError("Le titre doit contenir au moins 3 caractères.") 
+       return titre
