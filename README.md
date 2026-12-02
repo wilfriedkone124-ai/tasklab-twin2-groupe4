@@ -72,3 +72,8 @@ Tableau Trello : *(à compléter avec le lien du groupe)*
 ## Filtre par statut
 - `/?statut=EN_COURS` n'affiche que les tâches « En cours ». Valeurs : A_FAIRE, EN_COURS, TERMINEE (sensibles à la casse).
 - Une valeur absente ou invalide est ignorée : toutes les tâches sont affichées.
+
+## Compteur de tâches par statut
+- Le compteur en haut de la liste donne le nombre de tâches par statut.
+- Il compte toutes les tâches et ne change pas quand un filtre est actif.
+- Un statut sans tâche affiche 0.
