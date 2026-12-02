@@ -1,9 +1,9 @@
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
 from .forms import TacheForm
 from .models import Tache
-
 
 
 class TacheTests(TestCase):
@@ -85,3 +85,27 @@ class TacheTests(TestCase):
             }
         )
         self.assertTrue(form.is_valid())
+
+
+class PrioriteValidationTests(TestCase):
+    """Anomalie #7 : la priorité doit être validée dans le modèle."""
+
+    def test_modele_refuse_priorite_hors_bornes(self):
+        for valeur in (0, 4, 99):
+            with self.assertRaises(ValidationError):
+                Tache(titre="X", priorite=valeur).full_clean()
+
+    def test_modele_accepte_priorite_valide(self):
+        for valeur in (1, 2, 3):
+            Tache(titre="X", priorite=valeur).full_clean()
+
+    def test_admin_refuse_priorite_hors_bornes(self):
+        User = get_user_model()
+        User.objects.create_superuser("admin", "a@a.com", "pwd")
+        self.client.login(username="admin", password="pwd")
+        r = self.client.post(
+            "/admin/taches/tache/add/",
+            {"titre": "X", "statut": "A_FAIRE", "priorite": 5},
+        )
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(Tache.objects.count(), 0)
