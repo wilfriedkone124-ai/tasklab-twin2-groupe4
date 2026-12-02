@@ -68,3 +68,7 @@ Tableau Trello : *(à compléter avec le lien du groupe)*
 
 * `v1.0.0` : version stable initiale
 * `v1.1.0` : correctif de validation + filtre par statut + variante
+
+## Filtre par statut
+- `/?statut=EN_COURS` n'affiche que les tâches « En cours ». Valeurs : A_FAIRE, EN_COURS, TERMINEE (sensibles à la casse).
+- Une valeur absente ou invalide est ignorée : toutes les tâches sont affichées.
