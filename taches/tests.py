@@ -123,3 +123,25 @@ class FiltreStatutTests(TestCase):
     def test_statut_invalide_ignore(self):
         r = self.client.get(reverse("liste_taches"), {"statut": "XYZ"})
         self.assertEqual(len(r.context["taches"]), 4)
+
+class CompteurStatutTests(TestCase):
+    def setUp(self):
+        Tache.objects.create(titre="A", statut="A_FAIRE")
+        Tache.objects.create(titre="B", statut="EN_COURS")
+        Tache.objects.create(titre="C", statut="EN_COURS")
+        Tache.objects.create(titre="D", statut="TERMINEE")
+
+    def test_compteurs_par_statut(self):
+        r = self.client.get(reverse("liste_taches"))
+        n = {c["code"]: c["nombre"] for c in r.context["compteurs"]}
+        self.assertEqual(n, {"A_FAIRE": 1, "EN_COURS": 2, "TERMINEE": 1})
+
+    def test_compteurs_independants_du_filtre(self):
+        r = self.client.get(reverse("liste_taches"), {"statut": "TERMINEE"})
+        n = {c["code"]: c["nombre"] for c in r.context["compteurs"]}
+        self.assertEqual(n["EN_COURS"], 2)
+
+    def test_compteur_zero_si_aucune_tache(self):
+        Tache.objects.all().delete()
+        r = self.client.get(reverse("liste_taches"))
+        self.assertTrue(all(c["nombre"] == 0 for c in r.context["compteurs"]))        
