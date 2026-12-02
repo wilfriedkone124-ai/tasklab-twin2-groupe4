@@ -109,3 +109,17 @@ class PrioriteValidationTests(TestCase):
         )
         self.assertEqual(r.status_code, 200)
         self.assertEqual(Tache.objects.count(), 0)
+class FiltreStatutTests(TestCase):
+    def setUp(self):
+        Tache.objects.create(titre="A", statut="A_FAIRE")
+        Tache.objects.create(titre="B", statut="EN_COURS")
+        Tache.objects.create(titre="C", statut="EN_COURS")
+        Tache.objects.create(titre="D", statut="TERMINEE")
+
+    def test_filtre_statut_en_cours(self):
+        r = self.client.get(reverse("liste_taches"), {"statut": "EN_COURS"})
+        self.assertEqual({t.titre for t in r.context["taches"]}, {"B", "C"})
+
+    def test_statut_invalide_ignore(self):
+        r = self.client.get(reverse("liste_taches"), {"statut": "XYZ"})
+        self.assertEqual(len(r.context["taches"]), 4)

@@ -6,7 +6,12 @@ from .forms import TacheForm
 
 def liste_taches(request):
     taches = Tache.objects.all().order_by("-date_creation")
-    return render(request, "taches/liste.html", {"taches": taches})
+    statut = request.GET.get("statut")
+    if statut in dict(Tache.STATUTS):
+        taches = taches.filter(statut=statut)
+    else:
+        statut = None  # absent ou invalide : pas de filtre
+    return render(request, "taches/liste.html", {"taches": taches, "statut_actif": statut})
 
 def creer_tache(request):
     form = TacheForm(request.POST or None)

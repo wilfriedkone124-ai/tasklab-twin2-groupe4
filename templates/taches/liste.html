@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% block contenu %}
 <h1>Gestion des tâches</h1>
+<p><a href="{% url 'liste_taches' %}">Toutes</a>
+| <a href="?statut=A_FAIRE">À faire</a>
+| <a href="?statut=EN_COURS">En cours</a>
+| <a href="?statut=TERMINEE">Terminée</a></p>
 <ul>{% for tache in taches %}
 <li><strong>{{ tache.titre }}</strong> — {{ tache.get_statut_display }} — priorité {{ tache.priorite }}
 <p>{{ tache.description|linebreaksbr }}</p>
